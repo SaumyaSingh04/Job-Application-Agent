@@ -3,6 +3,13 @@
 Finds jobs, scores them against your profile, tailors your resume and cover letter, fills in
 application forms and tracks every application. Nothing is submitted without your approval.
 
+<p>
+  <img src="docs/images/linkedin-1-apply.png" width="49%" alt="The Apply page: a list of matching jobs with one button to apply to the ticked ones">
+  <img src="docs/images/linkedin-2-extension.png" width="49%" alt="The Chrome extension next to a filled-in form, with a notification asking the user to press Submit">
+</p>
+
+The pictures show demo data.
+
 User guide in Hinglish: [docs/GUIDE.md](docs/GUIDE.md)
 
 Design and security decisions: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)

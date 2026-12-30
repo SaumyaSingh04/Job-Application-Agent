@@ -4,21 +4,24 @@
     <meta charset="utf-8" />
     <title>Job Agent</title>
     <style>
-      :root { color-scheme: dark; }
-      body { width: 300px; margin: 0; padding: 16px; background: #0b0b0b; color: #efefef; font: 14px/1.5 "Segoe UI", system-ui, sans-serif; }
-      h1 { margin: 0 0 12px; font-size: 16px; }
-      button { width: 100%; margin-bottom: 8px; padding: 8px 12px; border: 1px solid #303030; border-radius: 8px; background: #242424; color: inherit; font: inherit; cursor: pointer; }
+      :root { color-scheme: light dark; --page: #ffffff; --raised: #ebf0ed; --line: #d9e1dc; --ink: #14201a; --muted: #55635b; --accent: #0b6b4e; --on-accent: #ffffff; --critical: #b3261e; }
+      @media (prefers-color-scheme: dark) { :root { --page: #151d19; --raised: #202a25; --line: #2a3630; --ink: #e8eeea; --muted: #9aaaa1; --accent: #3fbf92; --on-accent: #06251a; --critical: #f28b82; } }
+      body { width: 300px; margin: 0; padding: 16px; background: var(--page); color: var(--ink); font: 14px/1.5 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+      h1 { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-size: 16px; font-weight: 600; }
+      h1 svg { box-sizing: border-box; width: 30px; height: 30px; padding: 6px; border-radius: 8px; background: var(--accent); color: var(--on-accent); }
+      button { width: 100%; margin-bottom: 8px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--page); color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+      button:hover { background: var(--raised); }
       button:disabled { opacity: 0.5; cursor: default; }
-      .main { border-color: transparent; background: #2370cd; color: #fff; }
-      label { display: block; margin-top: 8px; color: #9c9c9c; }
-      input { box-sizing: border-box; width: 100%; margin: 4px 0 8px; padding: 7px 10px; border: 1px solid #303030; border-radius: 8px; background: #191919; color: #efefef; font: inherit; }
+      .main, .main:hover { border-color: transparent; background: var(--accent); color: var(--on-accent); }
+      label { display: block; margin-top: 8px; font-weight: 600; }
+      input { box-sizing: border-box; width: 100%; margin: 4px 0 8px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--page); color: var(--ink); font: inherit; }
       #status { min-height: 1.5em; margin: 4px 0 8px; }
-      #status.error { color: #eb6263; }
-      summary { cursor: pointer; color: #9c9c9c; }
+      #status.error { color: var(--critical); }
+      summary { cursor: pointer; color: var(--muted); }
     </style>
   </head>
   <body>
-    <h1>Job Agent</h1>
+    <h1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z" /></svg>Job Agent</h1>
     <button id="connect" class="main" hidden>Continue with Google</button>
     <button id="start" class="main" hidden></button>
     <div id="tools">
