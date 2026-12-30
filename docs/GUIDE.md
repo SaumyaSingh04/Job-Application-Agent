@@ -25,9 +25,9 @@ Technical details: [ARCHITECTURE.md](ARCHITECTURE.md). Naye computer par setup: 
 2. Chrome mein notification aata hai ki aaj ki jobs taiyar hain.
 3. **Apply** page kholein: http://localhost:3000/apply
 4. Jo jobs nahi chahiye unhe untick karein, phir **Apply to N jobs** dabayein.
-5. Upar **Apply by email** mein drafts padhein, phir **Send N emails** dabayein.
+5. **By email** tab mein drafts padhein, phir **Send N emails** dabayein.
 6. Apna kaam karte rahein. Kisi form ko aapki zaroorat hui to notification aayega. Us par click karein, form dekhein
-   aur **Submit** dabayein.
+   aur **Submit** dabayein. Aisi saari jobs **Needs you** tab mein bhi dikhti hain.
 
 Aapke Apply ya Send dabaye bina kuch nahi bheja jaata.
 
@@ -56,9 +56,9 @@ Extension ka code badle to `chrome://extensions` mein **Reload** dabayein, phir 
 
 | Page | Kaam |
 |---|---|
-| **Apply** | Jobs dhoondhna, ek click mein apply, email drafts, aur aapki details |
-| **My applications** | Kahan apply kiya aur ab kya status hai. Andar interview ki taiyari aur company ko email bhi hai |
-| **Profile** | Naam, skills, salary, links aur resume |
+| **Apply** | Jobs dhoondhna aur ek click mein apply. Tabs: **To apply**, **Needs you**, **By email**, **Applied**, aur **Other sites** (jahan khud apply karna hai) |
+| **My applications** | Kahan apply kiya aur ab kya status hai, har status ka alag tab. Job kholne par andar interview ki taiyari aur company ko email bhi hai |
+| **Profile** | Resume aur aapki saari details ek jagah: naam, skills, salary, links, aur aam sawaalon ke jawab |
 | **Statistics** | Applications ke numbers |
 | **All jobs** | Mili hui saari jobs, country aur city filter ke saath. Yahan job haath se bhi jod sakte hain |
 | **Saved searches** | Kisi khaas company ka job page. Har 6 ghante mein dekha jaata hai |
@@ -76,7 +76,7 @@ Extension ka code badle to `chrome://extensions` mein **Reload** dabayein, phir 
 Aapki zaroorat sirf do wajah se padti hai:
 
 - **CAPTCHA:** Submit aapko dabana hota hai. App CAPTCHA ko kabhi bypass nahi karta. Kai companies ke form mein CAPTCHA hota hai.
-- **Zaroori sawal ka jawab nahi pata:** app andaza nahi lagata. Jawab ek baar **Your details** mein likh dein, to agli baar khud bharega.
+- **Zaroori sawal ka jawab nahi pata:** app andaza nahi lagata. Jawab ek baar **Profile** mein likh dein, to agli baar khud bharega.
 
 Ek waqt mein 5 tab tak aapka intezaar karte hain. Aapke Submit dabate hi tab band hota hai aur agla dikhta hai.
 
@@ -86,10 +86,10 @@ Ek waqt mein 5 tab tak aapka intezaar karte hain. Aapke Submit dabate hi tab ban
 | Ready | Apply ke liye taiyar |
 | In line | Aapne approve kiya, baari aane wali hai |
 | Filling in | Form bhara ja raha hai |
-| Needs you | Aapka Submit ya jawab chahiye. Card par wajah likhi hoti hai |
+| Needs you | Aapka Submit ya jawab chahiye. Job ke neeche wajah likhi hoti hai |
 | Applied | Apply ho gaya |
 
-Aapka uploaded resume bina badle jaata hai. Har job ke liye alag resume chahiye to **Resume and options** mein on karein.
+Aapka uploaded resume bina badle jaata hai. Har job ke liye alag resume chahiye to Apply page par **Change** dabakar **Resume and options** mein on karein.
 
 ## Email se apply
 
@@ -162,7 +162,7 @@ bharte hain. Disability jaise niji sawal khali chhode jaate hain.
 | Page nahi khulta, ya "The server could not be reached" | `start.cmd` chalayein, aadha minute rukein, F5 dabayein |
 | Apply button band hai | Button ke neeche wajah likhi hai. Aksar extension juda nahi hota ya naam/phone khali hota hai |
 | Extension juda nahi | `chrome://extensions` mein Reload, phir Apply page par F5. Tab bhi nahi to **Reconnect extension** |
-| Job "Needs you" par hai | Card par wajah padhein. Tab band ho gaya ho to job tick karke dobara Apply dabayein |
+| Job "Needs you" par hai | Wajah padhein. Tab band ho gaya ho to **Fill in again** dabayein |
 | "No application form was found" | Job shayad band ho chuki hai. Chhod dein |
 | Subah nayi jobs nahi aayi | App chalu tha? 100 jobs pehle se intezaar mein hain? **Find jobs** se khud bhi dhoondh sakte hain |
 | Email nahi gaya | Draft par error padhein, Sent folder dekhein. Gmail app password badla ho to `.env` mein naya daalein |

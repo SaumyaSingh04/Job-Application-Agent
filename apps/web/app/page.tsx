@@ -1,7 +1,7 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
-import { Field, Notice } from "@/components/ui";
+import { Field, Icon, Notice } from "@/components/ui";
 import { api, useAction } from "@/lib/api";
 
 export default function SignIn() {
@@ -22,11 +22,12 @@ export default function SignIn() {
     void run("submit", async () => { await api(creating ? "/auth/register" : "/auth/login", "POST", values); router.replace("/apply"); });
   };
   return (
-    <main className="grid min-h-screen place-items-center p-5">
-      <div className="card w-full max-w-sm space-y-5 p-7">
-        <div><p className="text-sm text-muted">Job Agent</p><h1 className="text-xl font-semibold">Sign in</h1></div>
+    <main className="grid min-h-screen place-content-center gap-6 p-5">
+      <div className="max-w-sm space-y-2 text-center"><span className="mx-auto grid size-12 place-items-center rounded-2xl bg-accent-strong text-on-accent"><Icon name="apply" /></span>
+        <h1 className="text-2xl font-semibold tracking-tight">Job Agent</h1><p className="text-balance text-muted">New jobs every morning. Apply to all of them with one click.</p></div>
+      <div className="card w-full max-w-sm space-y-4 p-6">
         <Notice error={problem} />
-        <a className="btn btn-primary block w-full py-3 text-center" href="/api/auth/google">Continue with Google</a>
+        <a className="btn btn-primary w-full py-3" href="/api/auth/google">Continue with Google</a>
         <details><summary className="cursor-pointer text-sm text-muted">Use email and password</summary>
       <form onSubmit={submit} className="mt-4 space-y-4">
         {creating && <Field label="Full name"><input className="input" name="fullName" autoComplete="name" required /></Field>}

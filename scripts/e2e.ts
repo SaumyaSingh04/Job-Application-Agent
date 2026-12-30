@@ -287,6 +287,7 @@ try {
     byEmail.push(id);
   }
   await dash.goto(`${WEB}/apply`);
+  await dash.getByRole("button", { name: /^By email/ }).click();
   await dash.getByRole("button", { name: "Send 2 emails" }).waitFor();
   const card = dash.getByRole("listitem").filter({ hasText: "Mail Two" });
   await card.getByText("Read or change the email").click();

@@ -1,29 +1,53 @@
 @import "tailwindcss";
 
 @theme {
-  --color-page: #0b0b0b;
-  --color-surface: #191919;
-  --color-raised: #242424;
-  --color-line: #303030;
-  --color-axis: #474747;
-  --color-ink: #efefef;
-  --color-muted: #9c9c9c;
-  --color-accent: #338ced;
-  --color-accent-strong: #2370cd;
-  --color-good: #53c556;
-  --color-warning: #fbb315;
-  --color-critical: #eb6263;
+  --color-page: #f3f6f4;
+  --color-surface: #ffffff;
+  --color-raised: #ebf0ed;
+  --color-line: #d9e1dc;
+  --color-axis: #aebbb3;
+  --color-ink: #14201a;
+  --color-muted: #55635b;
+  --color-accent: #0e7c5b;
+  --color-accent-strong: #0b6b4e;
+  --color-on-accent: #ffffff;
+  --color-good: #157347;
+  --color-warning: #915700;
+  --color-critical: #b3261e;
 }
 
-:root { color-scheme: dark; }
-body { background: var(--color-page); color: var(--color-ink); font-family: "Segoe UI", system-ui, sans-serif; }
+/* The page follows the light or dark setting of the computer. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-page: #0d1311;
+    --color-surface: #151d19;
+    --color-raised: #202a25;
+    --color-line: #2a3630;
+    --color-axis: #48584f;
+    --color-ink: #e8eeea;
+    --color-muted: #9aaaa1;
+    --color-accent: #3fbf92;
+    --color-accent-strong: #3fbf92;
+    --color-on-accent: #06251a;
+    --color-good: #5fcf8f;
+    --color-warning: #f0b54a;
+    --color-critical: #f28b82;
+  }
+}
+
+:root { color-scheme: light dark; }
+body { background: var(--color-page); color: var(--color-ink); font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
 :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+input[type="checkbox"] { accent-color: var(--color-accent); }
 
 @layer components {
-  .card { @apply rounded-xl border border-line bg-surface p-5; }
-  .btn { @apply inline-flex cursor-pointer items-center justify-center rounded-lg border border-line bg-raised px-3.5 py-2 text-sm font-medium transition hover:border-axis disabled:cursor-not-allowed disabled:opacity-50; }
-  .btn-primary { @apply border-transparent bg-accent-strong text-white hover:bg-accent-strong/85; }
+  .card { @apply rounded-2xl border border-line bg-surface p-5; }
+  /* Rows of one list share a card and are divided by lines. */
+  .list { @apply divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface; }
+  .btn { @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-line bg-surface px-3.5 py-2 text-sm font-medium transition-colors hover:border-axis hover:bg-raised disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply border-transparent bg-accent-strong text-on-accent hover:border-transparent hover:bg-accent-strong/90; }
   .btn-danger { @apply text-critical; }
-  .input { @apply w-full rounded-lg border border-line bg-page px-3 py-2 text-sm placeholder:text-muted/70; }
-  .label { @apply mb-1.5 block text-sm text-muted; }
+  .input { @apply w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm transition-colors placeholder:text-muted/80 hover:border-axis; }
+  .input[type="file"] { @apply cursor-pointer file:mr-3 file:cursor-pointer file:rounded-md file:border-0 file:bg-raised file:px-3 file:py-1 file:text-sm file:font-medium file:text-ink; }
+  .label { @apply mb-1.5 block text-sm font-medium; }
 }

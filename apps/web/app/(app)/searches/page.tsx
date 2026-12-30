@@ -28,8 +28,8 @@ export default function Searches() {
       </form>
       <Notice error={actionError || error} message={message} />
       {data && !data.length && <Empty>No searches yet.</Empty>}
-      <ul className="space-y-2">{data?.map((s) => (
-        <li key={s.id} className="card flex flex-wrap items-center justify-between gap-3 py-4">
+      <ul className={data?.length ? "list" : ""}>{data?.map((s) => (
+        <li key={s.id} className="flex flex-wrap items-center justify-between gap-3 px-4 py-3.5">
           <div><span className="font-medium">{s.name}</span><span className="mt-1.5 flex flex-wrap gap-1.5"><Tag>{statusLabel(s.source)}{s.board && `: ${s.board}`}{s.country && `: ${s.country.toUpperCase()}`}</Tag>{s.keywords && <Tag>{s.keywords}</Tag>}{s.location && <Tag>{s.location}</Tag>}<Tag>{s.lastRunAt ? `Last run ${date(s.lastRunAt)}` : "Not run yet"}</Tag></span></div>
           <div className="flex gap-2"><button className="btn" disabled={!!busy} onClick={() => void run(s.id, async () => { const { output } = await runAgent(`/searches/${s.id}/run`); reload(); return `Found ${output?.found} matching jobs, ${output?.added} of them new.`; })}>{busy === s.id ? "Searching..." : "Run now"}</button>
             <button className="btn btn-danger" disabled={!!busy} onClick={() => void run("delete", async () => { await api(`/searches/${s.id}`, "DELETE"); reload(); })}>Delete</button></div>

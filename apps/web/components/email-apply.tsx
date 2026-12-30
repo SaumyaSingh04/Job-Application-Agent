@@ -1,24 +1,20 @@
 "use client";
-import { useEffect, useState } from "react";
-import { Field, Notice } from "@/components/ui";
-import { api, useAction, useApi } from "@/lib/api";
+import { useState } from "react";
+import { Avatar, Empty, Field, Notice, Score } from "@/components/ui";
+import { api, useAction } from "@/lib/api";
 
 interface Email { id: string; applicationId: string; recipient: string; subject: string; body: string; warnings: string[]; error: string; hasResume: boolean; hash: string; score: number | null; job: { id: string; title: string; company: string; location: string; url: string } }
-interface Emails { emails: Email[]; writing: number; from: string | null; sentToday: number; limit: number }
+export interface Emails { emails: Email[]; writing: number; from: string | null; sentToday: number; limit: number }
 const path = (email: Email) => `/applications/${email.applicationId}/emails/${email.id}`;
 
 /** Jobs whose advert asks for an application by email. One click sends all ticked ones, exactly as shown. */
-export function EmailApply({ searching }: { searching: boolean }) {
-  const { data, error: loadError, reload } = useApi<Emails>("/hunt/emails");
+export function EmailApply({ data, reload }: { data: Emails; reload: () => void }) {
   const { busy, error, message, run } = useAction();
   const [picked, setPicked] = useState<ReadonlyMap<string, boolean>>(new Map());
   /** Emails with changes that are not saved yet. They are not sent, because the user would not get what they typed. */
   const [editing, setEditing] = useState<ReadonlySet<string>>(new Set());
   const [progress, setProgress] = useState("");
-  const waiting = searching || !!data?.writing;
-  useEffect(() => { if (!waiting) return; const timer = setInterval(reload, 4000); return () => clearInterval(timer); }, [waiting, reload]);
-  if (!data) return loadError ? <Notice error={loadError} /> : null;
-  if (!data.emails.length && !data.writing && !message && !error) return null;
+  if (!data.emails.length && !data.writing && !message && !error) return <Empty>No emails to send now. When a good job asks for an application by email, it is written here for you.</Empty>;
 
   // An email that has something to check is not ticked for the user.
   const isPicked = (e: Email) => e.hasResume && !editing.has(e.id) && (picked.get(e.id) ?? (!e.warnings.length && !e.error));
@@ -37,13 +33,13 @@ export function EmailApply({ searching }: { searching: boolean }) {
 
   return (
     <section className="space-y-3">
-      <div className="card space-y-3"><h2 className="font-medium">Apply by email</h2>
-        <p className="text-sm text-muted">These companies ask for applications by email. Your uploaded resume is attached to each one. {data.sentToday} of {data.limit} sent in the last 24 hours.{!!data.writing && ` Writing ${data.writing} more...`}</p>
-        <Notice error={error} message={message} />
+      <div className="card flex flex-wrap items-center gap-x-5 gap-y-3 md:sticky md:top-3 md:z-10 md:shadow-lg">
         {data.from ? !!data.emails.length && <button className="btn btn-primary px-6 py-3 text-base" disabled={!selected.length || !!busy} onClick={() => void send()}>{busy ? progress : `Send ${selected.length} ${selected.length === 1 ? "email" : "emails"}`}</button>
           : <p className="text-sm">Sending is off. Set SMTP_URL and MAIL_FROM for the address you signed in with.</p>}
+        <p className="min-w-0 flex-1 basis-72 text-sm text-muted">These companies ask for applications by email. Your uploaded resume is attached to each one. {data.sentToday} of {data.limit} sent in the last 24 hours.{!!data.writing && ` Writing ${data.writing} more...`}</p>
+        <div className="w-full empty:hidden"><Notice error={error} message={message} /></div>
       </div>
-      <ul className="space-y-2">{data.emails.map((email) => <Row key={`${email.id}${email.hash}`} email={email} checked={isPicked(email)} busy={!!busy} toggle={(on) => setPicked((old) => new Map(old).set(email.id, on))} edited={(on) => setEditing((old) => { const next = new Set(old); if (on) next.add(email.id); else next.delete(email.id); return next; })} reload={reload} />)}</ul>
+      <ul className={data.emails.length ? "list" : ""}>{data.emails.map((email) => <Row key={`${email.id}${email.hash}`} email={email} checked={isPicked(email)} busy={!!busy} toggle={(on) => setPicked((old) => new Map(old).set(email.id, on))} edited={(on) => setEditing((old) => { const next = new Set(old); if (on) next.add(email.id); else next.delete(email.id); return next; })} reload={reload} />)}</ul>
     </section>
   );
 }
@@ -56,13 +52,13 @@ function Row({ email, checked, busy: sending, toggle, edited, reload }: { email:
   const change = (nextSubject: string, nextBody: string) => { setSubject(nextSubject); setBody(nextBody); edited(nextSubject !== email.subject || nextBody !== email.body); };
   const off = sending || !!busy;
   return (
-    <li className="card space-y-2">
-      <label className="flex items-start gap-3"><input type="checkbox" className="mt-1 size-5" aria-label={`Email ${email.job.company}`} checked={checked} disabled={off || dirty || !email.hasResume} onChange={(e) => toggle(e.target.checked)} />
-        <span className="min-w-0 flex-1"><span className="font-medium">{email.job.title}</span><span className="block text-sm text-muted">{email.job.company} · {email.job.location} · to {email.recipient}</span></span>
-        {email.score !== null && <span className="text-sm">{email.score}%</span>}</label>
+    <li className="space-y-2 px-4 py-3.5">
+      <label className="flex flex-wrap items-center gap-x-4 gap-y-2"><input type="checkbox" className="size-5" aria-label={`Email ${email.job.company}`} checked={checked} disabled={off || dirty || !email.hasResume} onChange={(e) => toggle(e.target.checked)} />
+        <Avatar name={email.job.company} /><span className="min-w-0 flex-1 basis-52"><span className="font-medium">{email.job.title}</span><span className="block text-sm text-muted">{email.job.company} · {email.job.location} · to {email.recipient}</span></span>
+        <Score value={email.score} /></label>
       {email.warnings.map((w) => <p key={w} className="text-sm text-warning">{w}</p>)}
       <Notice error={error || email.error} />
-      <details className="text-sm"><summary className="cursor-pointer text-muted">Read or change the email</summary>
+      <details className="text-sm"><summary className="cursor-pointer font-medium text-accent">Read or change the email</summary>
         <div className="mt-3 space-y-3">
           <Field label="Subject"><input className="input" maxLength={200} value={subject} onChange={(e) => change(e.target.value, body)} /></Field>
           <Field label="Email"><textarea className="input leading-6" rows={10} value={body} onChange={(e) => change(subject, e.target.value)} /></Field>

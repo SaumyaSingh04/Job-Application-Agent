@@ -1,13 +1,17 @@
 "use client";
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { Field, Notice, Page, Tag } from "@/components/ui";
 import { useExtension } from "@/lib/extension";
 import { api, useAction, useApi } from "@/lib/api";
 import { date } from "@/lib/types";
 
 const CURRENCIES = ["INR", "USD", "EUR", "GBP", "AED", "SGD", "CAD", "AUD", "JPY", "CHF"];
-interface Profile { fullName: string; headline: string; phone: string; location: string; links: Record<string, string>; skills: string[]; yearsExperience: number | null; desiredTitles: string[]; desiredLocations: string[]; remoteOnly: boolean; minSalary: number | null; salaryCurrency: string | null; workAuthorization: string; noticePeriodDays: number | null }
+interface Profile { fullName: string; headline: string; phone: string; location: string; links: Record<string, string>; skills: string[]; yearsExperience: number | null; desiredTitles: string[]; desiredLocations: string[]; remoteOnly: boolean; minSalary: number | null; salaryCurrency: string | null; workAuthorization: string; noticePeriodDays: number | null; expectedSalary: string; currentSalary: string; relocate: string; heardFrom: string; extraFacts: string; gender: string; citizenship: string; workCountries: string[] }
 interface ResumeFile { id: string; fileName: string; sizeBytes: number; isPrimary: boolean; createdAt: string }
+
+function Group({ title, hint, children }: { title: string; hint: string; children: ReactNode }) {
+  return <fieldset className="grid gap-4 border-t border-line pt-6 first:border-0 first:pt-0 md:grid-cols-2"><legend className="sr-only">{title}</legend><div className="md:col-span-2"><h2 className="text-lg font-semibold">{title}</h2><p className="text-sm text-muted">{hint}</p></div>{children}</fieldset>;
+}
 
 export default function ProfilePage() {
   const { data: p, error } = useApi<Profile>("/profile");
@@ -18,26 +22,40 @@ export default function ProfilePage() {
     const text = (k: string) => String(f.get(k) ?? "").trim();
     const list = (k: string) => text(k).split(",").map((s) => s.trim()).filter(Boolean);
     const number = (k: string) => (text(k) ? Number(text(k)) : null);
-    const links = Object.fromEntries(["linkedin", "github", "portfolio"].map((k) => [k, text(k)]).filter(([, v]) => v));
+    const links = Object.fromEntries(Object.entries({ ...p?.links, linkedin: text("linkedin"), github: text("github"), portfolio: text("portfolio") }).filter(([, v]) => v));
     void run("save", async () => {
-      await api("/profile", "PATCH", { fullName: text("fullName"), headline: text("headline"), phone: text("phone"), location: text("location"), links, skills: list("skills"), yearsExperience: number("yearsExperience"), desiredTitles: list("desiredTitles"), desiredLocations: list("desiredLocations"), remoteOnly: f.has("remoteOnly"), minSalary: number("minSalary"), salaryCurrency: text("salaryCurrency") || null, workAuthorization: text("workAuthorization"), noticePeriodDays: number("noticePeriodDays") });
+      await api("/profile", "PATCH", { fullName: text("fullName"), headline: text("headline"), phone: text("phone"), location: text("location"), links, skills: list("skills"), yearsExperience: number("yearsExperience"), desiredTitles: list("desiredTitles"), desiredLocations: list("desiredLocations"), remoteOnly: f.has("remoteOnly"), minSalary: number("minSalary"), salaryCurrency: text("salaryCurrency") || null, workAuthorization: text("workAuthorization"), noticePeriodDays: number("noticePeriodDays"),
+        expectedSalary: text("expectedSalary"), currentSalary: text("currentSalary"), relocate: text("relocate"), heardFrom: text("heardFrom"), extraFacts: text("extraFacts"), gender: text("gender"), citizenship: text("citizenship"), workCountries: list("workCountries") });
       return "Profile saved. Match scores are being updated.";
     });
   };
   const input = (name: string, label: string, value: string | number | null | undefined, type = "text") => <Field label={label}><input className="input" name={name} type={type} step="any" defaultValue={value ?? ""} /></Field>;
   return (
-    <Page title="Profile" description="Used for match scores and to fill in applications.">
+    <Page title="Profile" description="Fill this in once. It is used on every form and to find jobs that suit you.">
       <Notice error={error} />
       <Resumes />
-      {p && <form onSubmit={save} className="card grid gap-4 md:grid-cols-2">
-        {input("fullName", "Full name", p.fullName)}{input("headline", "Headline", p.headline)}{input("phone", "Phone", p.phone, "tel")}{input("location", "Location", p.location)}
-        <div className="md:col-span-2">{input("skills", "Skills, separated by commas", p.skills.join(", "))}</div>
-        {input("desiredTitles", "Job titles you want, separated by commas", p.desiredTitles.join(", "))}{input("desiredLocations", "Places you want to work, separated by commas", p.desiredLocations.join(", "))}
-        {input("yearsExperience", "Years of experience", p.yearsExperience, "number")}{input("noticePeriodDays", "Notice period in days", p.noticePeriodDays, "number")}
-        {input("minSalary", "Minimum yearly salary", p.minSalary, "number")}<Field label="Salary currency"><select className="input" name="salaryCurrency" defaultValue={p.salaryCurrency ?? ""}><option value="">Not set</option>{[...new Set([...CURRENCIES, ...(p.salaryCurrency ? [p.salaryCurrency] : [])])].map((c) => <option key={c}>{c}</option>)}</select></Field>
-        {input("workAuthorization", "Work authorization", p.workAuthorization)}{input("linkedin", "LinkedIn", p.links.linkedin, "url")}{input("github", "GitHub", p.links.github, "url")}{input("portfolio", "Portfolio", p.links.portfolio, "url")}
-        <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="remoteOnly" defaultChecked={p.remoteOnly} /> I only want remote jobs</label>
-        <div className="space-y-3 md:col-span-2"><Notice error={actionError} message={message} /><button className="btn btn-primary" disabled={!!busy}>Save profile</button></div>
+      {p && <form onSubmit={save} className="card space-y-7 md:p-7">
+        <Group title="About you" hint="Goes on every application.">
+          {input("fullName", "Full name", p.fullName)}{input("phone", "Phone", p.phone, "tel")}{input("location", "City and country", p.location)}{input("headline", "Headline", p.headline)}
+          {input("linkedin", "LinkedIn", p.links.linkedin, "url")}{input("github", "GitHub", p.links.github, "url")}{input("portfolio", "Portfolio website", p.links.portfolio, "url")}
+        </Group>
+        <Group title="The job you want" hint="Decides which jobs are a good match.">
+          <div className="md:col-span-2">{input("skills", "Skills, separated by commas", p.skills.join(", "))}</div>
+          {input("desiredTitles", "Job titles you want, separated by commas", p.desiredTitles.join(", "))}{input("desiredLocations", "Places you want to work, separated by commas", p.desiredLocations.join(", "))}
+          {input("yearsExperience", "Years of experience", p.yearsExperience, "number")}{input("minSalary", "Minimum yearly salary", p.minSalary, "number")}
+          <Field label="Salary currency"><select className="input" name="salaryCurrency" defaultValue={p.salaryCurrency ?? ""}><option value="">Not set</option>{[...new Set([...CURRENCIES, ...(p.salaryCurrency ? [p.salaryCurrency] : [])])].map((c) => <option key={c}>{c}</option>)}</select></Field>
+          <label className="flex items-center gap-2 self-end pb-2 text-sm"><input type="checkbox" className="size-4" name="remoteOnly" defaultChecked={p.remoteOnly} /> I only want remote jobs</label>
+        </Group>
+        <Group title="Answers to common questions" hint="An empty box means the form waits for you when a company asks.">
+          {input("noticePeriodDays", "Notice period in days", p.noticePeriodDays, "number")}{input("currentSalary", "Current salary", p.currentSalary)}{input("expectedSalary", "Expected salary", p.expectedSalary)}
+          <Field label="Willing to relocate"><select className="input" name="relocate" defaultValue={p.relocate}><option value="">Ask me each time</option><option>Yes</option><option>No</option></select></Field>
+          {input("heardFrom", "How you usually hear about jobs", p.heardFrom)}
+          <Field label="Gender, for forms that ask"><select className="input" name="gender" defaultValue={p.gender}><option value="">Ask me each time</option>{["Female", "Male", "Non-binary", "Prefer not to say"].map((g) => <option key={g}>{g}</option>)}</select></Field>
+          {input("citizenship", "Citizen of (country)", p.citizenship)}{input("workAuthorization", "Work authorization", p.workAuthorization)}
+          <div className="md:col-span-2">{input("workCountries", "Countries where you can work without visa sponsorship, separated by commas", p.workCountries.join(", "))}</div>
+          <div className="md:col-span-2"><Field label="Other facts for company questions, for example the tools you use"><textarea className="input" name="extraFacts" rows={3} maxLength={2000} defaultValue={p.extraFacts} /></Field></div>
+        </Group>
+        <div className="space-y-3"><Notice error={actionError} message={message} /><button className="btn btn-primary px-6 py-2.5" disabled={!!busy}>Save profile</button></div>
       </form>}
       <Extension />
       <DeleteAccount />

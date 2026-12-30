@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useDeferredValue, useState, type FormEvent } from "react";
 import { Places } from "@/components/places";
-import { Empty, Field, Notice, Page, Score, Tag } from "@/components/ui";
+import { Avatar, Empty, Field, Notice, Page, Score, Tag } from "@/components/ui";
 import { api, useAction, useApi } from "@/lib/api";
 import { date, salary, siteOf, statusLabel, type Job } from "@/lib/types";
 
@@ -31,7 +31,7 @@ export default function Jobs() {
   });
 
   return (
-    <Page title="Jobs" description={data ? `${data.total} jobs` : undefined} actions={<button className="btn btn-primary" onClick={() => setAdding(!adding)}>Add or import jobs</button>}>
+    <Page title="All jobs" description={data ? `${data.total} jobs` : undefined} actions={<button className="btn" aria-expanded={adding} onClick={() => setAdding(!adding)}>Add or import jobs</button>}>
       {adding && (
         <div className="grid gap-4 lg:grid-cols-2">
           <form onSubmit={addJob} className="card space-y-3"><h2 className="font-medium">Add a job</h2>
@@ -53,12 +53,12 @@ export default function Jobs() {
         <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={remote} onChange={(e) => filter(setRemote)(e.target.checked)} /> Remote only</label>
       </div>
       {data && !data.items.length && <Empty>No jobs match these filters.</Empty>}
-      <ul className="space-y-2">{data?.items.map((job) => (
-        <li key={job.id} className="card flex items-center gap-4 py-4">
-          <Link href={`/jobs/${job.id}`} className="min-w-0 flex-1"><span className="font-medium">{job.title}</span><span className="block text-sm text-muted">{[job.company, job.location, salary(job)].filter(Boolean).join(" · ")}</span>
+      <ul className={data?.items.length ? "list" : ""}>{data?.items.map((job) => (
+        <li key={job.id} className="flex flex-wrap items-center gap-x-4 gap-y-3 px-4 py-3.5"><Avatar name={job.company} />
+          <Link href={`/jobs/${job.id}`} className="group min-w-0 flex-1 basis-52"><span className="font-medium group-hover:underline">{job.title}</span><span className="block text-sm text-muted">{[job.company, job.location, salary(job)].filter(Boolean).join(" · ")}</span>
             <span className="mt-2 flex flex-wrap gap-1.5"><Tag>{siteOf(job.source) ? `From ${siteOf(job.source)}` : statusLabel(job.platform)}</Tag>{job.remote && <Tag>Remote</Tag>}{job.postedAt && <Tag>Posted {date(job.postedAt)}</Tag>}</span></Link>
           <Score value={job.score} estimate={!job.analyzedAt} />
-          <button className="btn" aria-label={`Dismiss ${job.title}`} onClick={() => void action.run("dismiss", async () => { await api(`/jobs/${job.id}/dismiss`, "POST"); reload(); })}>Dismiss</button>
+          <button className="btn" aria-label={`Dismiss ${job.title}`} onClick={() => void action.run("dismiss", async () => { await api(`/jobs/${job.id}/dismiss`, "POST"); reload(); })}>Not for me</button>
         </li>))}</ul>
       {data && data.total > 25 && <div className="flex items-center justify-center gap-3 text-sm"><button className="btn" disabled={page === 1} onClick={() => setPage(page - 1)}>Previous</button>Page {page} of {Math.ceil(data.total / 25)}<button className="btn" disabled={page * 25 >= data.total} onClick={() => setPage(page + 1)}>Next</button></div>}
     </Page>

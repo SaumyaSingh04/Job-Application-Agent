@@ -74,14 +74,14 @@ that had a password removes that password.
 1. Open **Apply**, type a job and places, and press **Find jobs**. Your resume and details are used from your profile.
 2. Suitable jobs are ticked. Press **Apply to N jobs** (up to 40 at a time, 100 in 24 hours).
 3. The extension opens and fills in each form. AI answers the company's questions from your profile and resume; anything it
-   cannot know stays empty for you. Gender and citizenship are filled in only if you saved them under Your details. It submits a form only when your saved details complete it and the page has no
+   cannot know stays empty for you. Gender and citizenship are filled in only if you saved them in your profile. It submits a form only when your saved details complete it and the page has no
    CAPTCHA. Otherwise the tab stays open: finish it and press its Submit button. The tab then closes and the next one is shown.
    Chrome shows a notification for each form that needs you; click it to open the form. At most five tabs wait at a time,
    and jobs that need nobody are submitted in the meantime.
 
 Every Greenhouse, Lever and Ashby form checked on 2026-12-28 had a CAPTCHA, so expect to press Submit in each tab.
 
-Your resume is sent unchanged, which uses no AI. Under **Resume and options** you can have a resume and letter written for each job.
+Your resume is sent unchanged, which uses no AI. Under **Change**, **Resume and options** you can have a resume and letter written for each job.
 AI requests go to the free models in `OPENROUTER_FREE_MODELS` first, and to the paid `OPENROUTER_MODEL` when those are
 rate limited or fail. The free models listed there accept requests that may not be used for training; most others do not.
 
