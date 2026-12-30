@@ -1,0 +1,42 @@
+{
+  "name": "job-agent",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "services": "tsx scripts/dev-services.ts",
+    "db:generate": "npm run generate -w @job-agent/db",
+    "db:migrate": "npm run migrate -w @job-agent/db",
+    "db:deploy": "npm run deploy -w @job-agent/db",
+    "dev:api": "npm run dev -w @job-agent/api",
+    "typecheck": "tsc -p tsconfig.json && tsc -p apps/web/tsconfig.json --noEmit && tsc -p apps/extension/tsconfig.json",
+    "test": "node scripts/test.mjs",
+    "dev:worker": "npm run dev -w @job-agent/worker",
+    "dev:web": "npm run dev -w @job-agent/web",
+    "build": "npm run build -w @job-agent/web && npm run build -w @job-agent/extension",
+    "test:e2e": "tsx scripts/e2e.ts",
+    "check:keys": "tsx scripts/check-keys.ts"
+  },
+  "devDependencies": {
+    "@types/html-to-text": "^9.0.4",
+    "@types/mailparser": "^3.4.0",
+    "@types/node": "^24.0.0",
+    "@types/nodemailer": "^8.0.2",
+    "embedded-postgres": "18.7.0-beta.19",
+    "playwright": "^1.66.1",
+    "redis-memory-server": "^0.18.2",
+    "tsx": "^4.23.0",
+    "typescript": "~5.9.3",
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "domutils": "^4.1.2"
+  }
+}

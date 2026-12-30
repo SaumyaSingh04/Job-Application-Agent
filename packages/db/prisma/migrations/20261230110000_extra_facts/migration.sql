@@ -1,0 +1,1 @@
+ALTER TABLE "Profile" ADD COLUMN "extraFacts" TEXT NOT NULL DEFAULT '';

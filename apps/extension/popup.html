@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Job Agent</title>
+    <style>
+      :root { color-scheme: dark; }
+      body { width: 300px; margin: 0; padding: 16px; background: #0b0b0b; color: #efefef; font: 14px/1.5 "Segoe UI", system-ui, sans-serif; }
+      h1 { margin: 0 0 12px; font-size: 16px; }
+      button { width: 100%; margin-bottom: 8px; padding: 8px 12px; border: 1px solid #303030; border-radius: 8px; background: #242424; color: inherit; font: inherit; cursor: pointer; }
+      button:disabled { opacity: 0.5; cursor: default; }
+      .main { border-color: transparent; background: #2370cd; color: #fff; }
+      label { display: block; margin-top: 8px; color: #9c9c9c; }
+      input { box-sizing: border-box; width: 100%; margin: 4px 0 8px; padding: 7px 10px; border: 1px solid #303030; border-radius: 8px; background: #191919; color: #efefef; font: inherit; }
+      #status { min-height: 1.5em; margin: 4px 0 8px; }
+      #status.error { color: #eb6263; }
+      summary { cursor: pointer; color: #9c9c9c; }
+    </style>
+  </head>
+  <body>
+    <h1>Job Agent</h1>
+    <button id="connect" class="main" hidden>Continue with Google</button>
+    <button id="start" class="main" hidden></button>
+    <div id="tools">
+    <button id="read">Read this form</button>
+    <button id="fill">Fill in without submitting</button>
+    <button id="submit">Submit approved application</button>
+    </div>
+    <p id="status" role="status"></p>
+    <details id="settings">
+      <summary>Settings</summary>
+      <label for="web">Job Agent address</label><input id="web" type="url" />
+      <button id="save">Save settings</button>
+    </details>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

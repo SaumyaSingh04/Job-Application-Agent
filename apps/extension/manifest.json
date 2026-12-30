@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Job Agent",
+  "version": "0.4.3",
+  "description": "Fills in job application forms with answers you have reviewed.",
+  "minimum_chrome_version": "116",
+  "icons": { "128": "icon.png" },
+  "action": { "default_popup": "popup.html" },
+  "background": { "service_worker": "background.js", "type": "module" },
+  "permissions": ["activeTab", "scripting", "storage", "notifications", "alarms"],
+  "host_permissions": ["http://localhost/*", "http://127.0.0.1/*", "https://*.greenhouse.io/*", "https://*.lever.co/*", "https://*.ashbyhq.com/*"],
+  "content_scripts": [{ "matches": ["http://localhost/*", "http://127.0.0.1/*"], "js": ["bridge.js"] }],
+  "optional_host_permissions": ["https://*/*"]
+}
